@@ -17,4 +17,43 @@ public class AppTests
         // Assert
         Assert.Equal(17, result);
     }
+
+    [Fact]
+    public void ClosestValue_RegularTree_ReturnsClosestValue()
+    {
+        TreeNode root = new()
+        {
+            val = 4,
+            left = new TreeNode
+            {
+                val = 2,
+                left = new TreeNode
+                {
+                    val = 1,
+                },
+                right = new TreeNode
+                {
+                    val = 3,
+                }
+            },
+            right = new TreeNode { val = 5 }
+        };
+
+        int actual = App.ClosestValue(root, 3.714286);
+
+        Assert.Equal(4, actual);
+    }
+
+    [Fact]
+    public void ClosestValue_SingleNodeTree_ReturnsTheOnlyValue()
+    {
+        TreeNode root = new()
+        {
+            val = 1
+        };
+
+        int actual = App.ClosestValue(root, 4.428571);
+
+        Assert.Equal(1, actual);
+    }
 }
